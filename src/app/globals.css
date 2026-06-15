@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  --color-theater-dark: #12090A;
+  --color-theater-red: #2C0B0E;
+  --color-theater-bright: #8B1E2B;
+  --color-theater-son: #B22222;
+  --color-theater-gold: #D4AF37;
+  --color-theater-gold-light: #E5C06A;
+  --color-theater-cream: #F5EBE6;
+  --color-theater-gray: #D6C5C1;
+  --color-theater-card: #1C1012;
+  
+  --font-serif: "Playfair Display", "Cinzel", Georgia, serif;
+}
+
+:root {
+  --background: #12090A;
+  --foreground: #F5EBE6;
+}
+
+body {
+  background-color: #12090A;
+  background-image: radial-gradient(circle at 50% 30%, #320E12 0%, #12090A 80%);
+  color: var(--foreground);
+  font-family: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Custom styles for gorgeous retro borders and elements */
+.retro-border {
+  border: 2px solid #D4AF37;
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.2), inset 0 0 10px rgba(212, 175, 55, 0.1);
+  background: rgba(28, 16, 18, 0.85);
+  backdrop-filter: blur(8px);
+}
+
+.retro-border-glow {
+  border: 1px solid #E5C06A;
+  box-shadow: 0 0 15px rgba(229, 192, 106, 0.4);
+}
+
+.velvet-curtain {
+  background: linear-gradient(180deg, #5C0612 0%, #2C0B0E 100%);
+  position: relative;
+}
+
+.velvet-curtain::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 40px,
+    rgba(0, 0, 0, 0.2) 40px,
+    rgba(0, 0, 0, 0.2) 80px
+  );
+  pointer-events: none;
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #FFF0CA 0%, #D4AF37 50%, #A6802B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.4;
+  padding-top: 0.15em;
+  overflow: visible;
+}
+
+.retro-card-glow {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.retro-card-glow:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5), 0 0 15px rgba(212, 175, 55, 0.3);
+  border-color: #E5C06A;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #12090A;
+}
+::-webkit-scrollbar-thumb {
+  background: #2C0B0E;
+  border: 2px solid #12090A;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8B1E2B;
+}
+
+/* Vietnamese diacritical mark safety — prevent clipping on serif headings */
+.font-serif {
+  line-height: 1.4;
+  overflow: visible;
+}
+
+/* line-clamp uses overflow:hidden which clips Vietnamese diacritics — add top padding */
+.line-clamp-1,
+.line-clamp-2,
+.line-clamp-3,
+.line-clamp-4 {
+  padding-top: 0.1em;
+}

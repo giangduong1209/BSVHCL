@@ -1,0 +1,92 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema-file
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// 1. Thực thể Bài Bản Tổ (Âm nhạc)
+model Song {
+  id               String   @id @default(uuid())
+  title            String   // Tên bài bản (ví dụ: Nam Xuân, Tây Thi, Vọng Cổ...)
+  slug             String   @unique
+  category         String   // Nam, Bắc, Oán, Ngự, Vọng cổ, Lý
+  description      String   // Tóm tắt ngắn gọn
+  history          String   // Lịch sử, hoàn cảnh ra đời
+  rhythmStructure  String   // Cấu trúc nhịp điệu (ví dụ: Nhịp 16, Nhịp 32, Nhịp đôi...)
+  instruments      String   // Nhạc cụ chính sử dụng (JSON string hoặc text phân tách bằng dấu phẩy)
+  audioUrl         String   // File âm thanh đờn mẫu
+  vocalUrl         String?  // File âm thanh lời ca mẫu (nếu có)
+  lyrics           String   // Lời ca mẫu tiêu biểu
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  // Mối quan hệ: Bài bản được sử dụng trong các Vở tuồng
+  plays            PlaySong[]
+}
+
+// 2. Thực thể Vở Tuồng (Tuồng Tích Xưa)
+model Play {
+  id          String   @id @default(uuid())
+  title       String   // Tên vở tuồng (ví dụ: Tiếng Trống Mê Linh, Bên Cầu Dệt Lụa...)
+  slug        String   @unique
+  genre       String   // Lịch sử/Dã sử, Tâm lý xã hội, Hương xa
+  summary     String   // Tóm tắt nội dung vở diễn
+  author      String   // Soạn giả (ví dụ: Trần Hữu Trang, Viễn Châu...)
+  year        Int      // Năm ra đời/công diễn đầu tiên
+  videoUrl    String   // Link Youtube nhúng xem lại vở diễn
+  audioUrl    String?  // Link Audio chất lượng cao
+  coverUrl    String   // Ảnh bìa đại diện cho vở tuồng
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Mối quan hệ nhiều-nhiều trung gian với Bài Bản
+  songs       PlaySong[]
+  
+  // Mối quan hệ nhiều-nhiều với Nghệ sĩ/Soạn giả
+  characters  PlayCharacter[]
+}
+
+// Bảng trung gian liên kết Vở tuồng và Bài bản
+model PlaySong {
+  playId String
+  songId String
+  play   Play   @relation(fields: [playId], references: [id], onDelete: Cascade)
+  song   Song   @relation(fields: [songId], references: [id], onDelete: Cascade)
+
+  @@id([playId, songId])
+}
+
+// 3. Thực thể Bậc Tiền Nhân (Biên niên sử Nhân vật)
+model Character {
+  id            String   @id @default(uuid())
+  name          String   // Tên nghệ sĩ/soạn giả (ví dụ: Phùng Há, Út Trà Ôn, Cao Văn Lầu...)
+  slug          String   @unique
+  role          String   // Phân loại: Người khai sáng, Soạn giả, Nghệ sĩ
+  birthYear     Int      // Năm sinh
+  deathYear     Int?     // Năm mất (nếu đã khuất)
+  avatarUrl     String   // Ảnh đại diện
+  biography     String   // Tiểu sử chi tiết
+  timelineData  String   // JSON string lưu trữ danh sách các cột mốc lịch sử quan trọng
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // Mối quan hệ với các Vở tuồng tham gia
+  plays         PlayCharacter[]
+}
+
+// Bảng trung gian liên kết Vở tuồng và Nhân vật
+model PlayCharacter {
+  playId      String
+  characterId String
+  roleInPlay  String // Vai trò cụ thể trong vở diễn (ví dụ: Diễn vai Tô Định, Soạn giả chính...)
+  play        Play      @relation(fields: [playId], references: [id], onDelete: Cascade)
+  character   Character @relation(fields: [characterId], references: [id], onDelete: Cascade)
+
+  @@id([playId, characterId])
+}
